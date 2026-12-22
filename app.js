@@ -170,8 +170,8 @@ function abrirDetalle(indice) {
   const numero = "5492494000000";
 const titulo = document.getElementById("detalle-titulo").textContent.trim();
 const precio = document.getElementById("detalle-precio").textContent.trim();
-const mensaje = Hola! Quería consultar por ${titulo}${precio ? ` (${precio}) : ""}.`;
-document.getElementById("btn-wsp").href = https://wa.me/${numero}?text=${encodeURIComponent(mensaje)};
+const mensaje = `Hola! Quería consultar por ${titulo}${precio ? ` (${precio})` : ""}.`;
+document.getElementById("btn-wsp").href = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
   const fotoGrande = document.getElementById("detalle-foto-grande");
   const contenedorMiniaturas = document.getElementById("detalle-miniaturas");
   fotoGrande.src = auto.fotos[0];
