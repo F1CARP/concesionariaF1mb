@@ -214,7 +214,26 @@ main {
   margin: 0;
   white-space: nowrap;
 }
+.btn-whatsapp-descripcion {
+  display: block; /* Ocupa todo el ancho disponible */
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 20px; /* Espacio debajo de la descripción */
+  padding: 14px 20px;
+  background-color: #25D366; /* Verde oficial de WhatsApp */
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
 
+.btn-whatsapp-descripcion:hover {
+  background-color: #1ebe57; /* Un poco más oscuro al pasar el mouse */
+  transform: translateY(-2px);
+}
 /* Grilla 2x2 de tarjetas para las specs */
 .lista-specs {
   list-style: none;
@@ -409,8 +428,8 @@ main {
   position: fixed;
   bottom: 20px;
   right: 20px; /* Cambiado de left a right */
-  width: 48px; /* Círculo verde más chico (antes 60px) */
-  height: 48px; /* Círculo verde más chico (antes 60px) */
+  width: 55px; /* Círculo verde más chico (antes 60px) */
+  height: 55px; /* Círculo verde más chico (antes 60px) */
   background-color: #25d366;
   color: #ffffff;
   border-radius: 50%;
