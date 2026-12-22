@@ -1,0 +1,434 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #DCDCDC;/*f4f6f8*/
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+footer {
+  margin-top: auto; /* Se pega abajo del todo del contenedor */
+}
+
+/* Barra superior y buscador */
+header {
+  background-color: #9a252f;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 15px 0;
+  font-size: 26px;
+}
+.buscador-contenedor {
+  max-width: 900px;
+  margin:0 auto;
+  padding:8px;
+}
+#filtro-marca,
+#filtro-anio,
+#filtro-combustible,
+#filtro-transmision {
+  border: 2px solid black;
+  width: 150px;
+}
+#btn-limpiar{
+  border:2px solid black;
+  width:140px;
+}
+#buscador {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 16px;
+  border: 2px solid black;
+  border-radius: 25px;
+  outline: none;
+}
+
+/* Grilla principal de autos */
+main {
+  max-width: none;
+  margin: 30px auto;
+  padding: 0 00px;
+  flex:1;
+}
+
+.grilla-autos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  padding: 0 20px;
+  justify-content: center;
+}
+
+.tarjeta-auto {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15), 0 3px 8px rgba(0,0,0,0.1);
+  border: 1px solid black;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-auto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.22), 0 5px 12px rgba(0,0,0,0.12);
+}
+
+.tarjeta-auto img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.tarjeta-info {
+  padding: 15px;
+}
+
+.tarjeta-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 20px;
+  color: #1a252f;
+}
+
+.tarjeta-info .subtitulo {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.tarjeta-info .precio {
+  font-size: 20px;
+  font-weight: bold;
+  color: #27ae60;
+}
+
+/* Vista detallada */
+#vista-detalle {
+  display: none;
+  background: #f5f5f2;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 860px;
+  margin: 0 auto 60px;
+  box-sizing: border-box;
+}
+
+.btn-volver {
+  background: #1a252f;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.btn-volver:hover {
+  background: #2c3e50;
+}
+
+.detalle-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* Columna Izquierda: Galería de fotos */
+.columna-fotos {
+  flex: 1 1 55%;
+  min-width: 300px;
+}
+
+.foto-principal {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #111;
+  background: #dcdad3;
+  display: block;
+}
+
+.miniaturas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.miniaturas img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.75;
+  background: #dcdad3;
+}
+
+.miniaturas img:hover,
+.miniaturas img.activa {
+  border-color: #1a252f;
+  opacity: 1;
+}
+
+/* Columna Derecha: Datos del auto */
+.columna-datos {
+  flex: 1 1 38%;
+  min-width: 280px;
+}
+
+.titulo-precio {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.columna-datos h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #1a252f;
+}
+
+.detalle-precio {
+  font-size: 22px;
+  font-weight: bold;
+  color: #d62828; /* o #27ae60 si preferís verde */
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Grilla 2x2 de tarjetas para las specs */
+.lista-specs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lista-specs li {
+  background: #ffffff;
+  border: 1px solid #e6e4de;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  color: #111;
+}
+
+.lista-specs li span:first-child {
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+}
+
+.descripcion-texto {
+  line-height: 1.55;
+  font-size: 14px;
+  color: #333;
+  background: #ffffff;
+  border: 1px solid #e6e4de;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0 0 12px 0;
+}
+
+.ubicacion-box {
+  background: #ffffff;
+  border: 1px solid #e6e4de;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #444;
+}
+
+/* En celular se apila en una sola columna */
+@media (max-width: 699px) {
+  #vista-detalle {
+    max-width: 480px;
+    padding: 14px;
+  }
+
+  .columna-fotos,
+  .columna-datos {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+.sin-resultados {
+  text-align: center;
+  font-size: 18px;
+  color: #777;
+  grid-column: 1 / -1;
+  padding: 40px;
+}
+.logotipos{
+  width: calc(100% - 32px);
+  max-width: 420px;
+  margin: 16px auto 24px;
+  text-align: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.logotipos img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 320px !important;
+  object-fit: contain !important;
+  margin: 0 auto;
+}
+.logotiposPiePag {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+  overflow: hidden;
+}
+
+.logotiposPiePag img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 320px !important;
+  object-fit: contain !important;
+  margin: 0 auto;
+}
+.buscador-contenedor {
+  display: flex;
+  flex-wrap: wrap; /* Permite que bajen de línea en pantallas chicas */
+  gap: 10px;
+  justify-content: center;
+  padding: 15px;
+}
+
+.buscador-contenedor input,
+.buscador-contenedor select,
+.buscador-contenedor button {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.buscador-contenedor button {
+  background-color: #d32f2f; /* Rojo estilo deportivo/concesionaria */
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.buscador-contenedor button:hover {
+  background-color: #b71c1c;
+}
+.pieDePagina{
+  background-color:#1e1e1e;
+  color:#ffffff;
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+  width:100%;
+  box-sizing:border-box;
+}
+.botonTarjeta{
+  margin-top: 12px;
+  width:100%;
+  padding: 10px 14px;
+  background-color: #c62828;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+.botonTarjeta:hover {
+  background-color: #a31d1d;
+}
+.botonTarjeta:active {
+  transform: scale(0.98);
+}
+.redes-sociales {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+}
+
+.redes-sociales h3 {
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.iconos-redes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px; /* Espacio entre iconos */
+}
+
+.iconos-redes a {
+  color: #ffffff;
+  font-size: 2.2rem; /* Tamaño de los iconos */
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.iconos-redes a:hover {
+  transform: scale(1.15);
+  opacity: 0.8;
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px; /* Cambiado de left a right */
+  width: 48px; /* Círculo verde más chico (antes 60px) */
+  height: 48px; /* Círculo verde más chico (antes 60px) */
+  background-color: #25d366;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  background-color: #1ebe5d;
+  transform: scale(1.08);
+}
+
+.whatsapp-icon {
+  width: 34px; /* Mantiene el tamaño original del logo */
+  height: 34px;
+  fill: currentColor;
+}
