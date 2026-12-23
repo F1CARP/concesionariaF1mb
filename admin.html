@@ -8,7 +8,7 @@
 :root{color-scheme:light dark}
 body{font-family:system-ui,sans-serif;max-width:480px;margin:auto;padding:16px}
 input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #888}
-button{background:#c8102e;color:#fff;border:0;font-weight:600}
+button{background:#c8102e;color:#fff;border:0;font-weight:600;cursor:pointer}
 img{max-width:100%;border-radius:8px}
 article{border-top:1px solid #888;padding:12px 0}
 [hidden]{display:none}
@@ -19,7 +19,7 @@ article{border-top:1px solid #888;padding:12px 0}
   <h1>Ingresar</h1>
   <input name="email" type="email" placeholder="Email" required>
   <input name="clave" type="password" placeholder="Contraseña" required>
-  <button>Entrar</button>
+  <button type="submit">Entrar</button>
 </form>
 
 <main id="panel" hidden>
@@ -30,11 +30,20 @@ article{border-top:1px solid #888;padding:12px 0}
     <input name="marca" placeholder="Marca" required>
     <input name="modelo" placeholder="Modelo" required>
     <input name="anio" type="number" placeholder="Año" required>
-    <select name="combustible"><option>Nafta</option><option>Diésel</option><option>GNC</option><option>Híbrido</option><option>Eléctrico</option></select>
-    <select name="caja"><option>Manual</option><option>Automática</option></select>
+    <select name="combustible">
+      <option>Nafta</option>
+      <option>Diésel</option>
+      <option>GNC</option>
+      <option>Híbrido</option>
+      <option>Eléctrico</option>
+    </select>
+    <select name="caja">
+      <option>Manual</option>
+      <option>Automática</option>
+    </select>
     <input name="precio" placeholder="Precio (ej: USD 12.000)">
     <textarea name="descripcion" placeholder="Descripción"></textarea>
-    <button>Publicar</button>
+    <button type="submit">Publicar</button>
   </form>
   <h2>Publicados</h2>
   <div id="lista"></div>
@@ -56,8 +65,15 @@ db.auth.getSession().then(({ data }) => data.session && entrar());
 $("login").onsubmit = async e => {
   e.preventDefault();
   const f = e.target;
-  const { error } = await db.auth.signInWithPassword({ email: f.email.value, password: f.clave.value });
-  error ? alert("Email o contraseña incorrectos") : entrar();
+  const { error } = await db.auth.signInWithPassword({ 
+    email: f.email.value, 
+    password: f.clave.value 
+  });
+  if (error) {
+    alert("Error al ingresar: " + error.message);
+  } else {
+    entrar();
+  }
 };
 
 $("alta").foto.onchange = e => {
@@ -66,7 +82,6 @@ $("alta").foto.onchange = e => {
   if (archivo) $("vista").src = URL.createObjectURL(archivo);
 };
 
-// Achica la foto para que la web cargue rápido
 async function achicar(archivo) {
   const img = await createImageBitmap(archivo);
   const escala = Math.min(1, 1600 / Math.max(img.width, img.height));
@@ -111,7 +126,7 @@ async function listar() {
     const img = new Image();
     img.src = a.foto;
     const nombre = document.createElement("p");
-    nombre.textContent = ${a.marca} ${a.modelo} ${a.anio};
+    nombre.textContent = `${a.marca} ${a.modelo} ${a.anio}`;
     const borrar = document.createElement("button");
     borrar.textContent = "Borrar (vendido)";
     borrar.onclick = async () => {
